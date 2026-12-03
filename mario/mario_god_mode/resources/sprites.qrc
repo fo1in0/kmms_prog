@@ -1,0 +1,19 @@
+<RCC>
+    <qresource prefix="/">
+        <file>sprites/mario.png</file>
+        <file>sprites/enemy.png</file>
+        <file>sprites/flying_enemy.png</file>
+        <file>sprites/jumping_enemy.png</file>
+        <file>sprites/money.png</file>
+        <file>sprites/block_brick.png</file>
+        <file>sprites/block_question.png</file>
+        <file>sprites/block_empty.png</file>
+        <file>sprites/ground_top.png</file>
+        <file>sprites/ground_fill.png</file>
+        <file>sprites/water_top.png</file>
+        <file>sprites/water_fill.png</file>
+        <file>sprites/platform.png</file>
+        <file>sprites/star.png</file>
+        <file>sprites/water_walk.png</file>
+    </qresource>
+</RCC>
