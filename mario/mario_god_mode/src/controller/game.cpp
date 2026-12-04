@@ -16,7 +16,9 @@ void Game::add_enemy(Collisionable* obj) {
 	enemy_objs.push_back(obj);
 }
 
-
+void Game::add_money(Collisionable* obj){
+	money_objs.push_back(obj);
+}
 
 void Game::add_map_movable(MapMovable* obj) {
 	map_movable_objs.push_back(obj);
@@ -63,7 +65,6 @@ void Game::check_mario_enemy_collision() {
 			continue;
 		}
 
-		// Каждый участник меняет только своё состояние.
 		mario->process_collision(enemy);
 		enemy->process_collision(mario);
 
@@ -75,7 +76,28 @@ void Game::check_mario_enemy_collision() {
 	}
 }
 
-// TODO: разбить на check_mario_money_collision(),
+void Game::check_mario_money_collision() {
+	for (int i = 0; i < static_cast<int>(money_objs.size()); i++) {
+		if (mario == nullptr || !mario->is_active()) {
+			return;
+		}
+
+		Collisionable* money = money_objs[i];
+		if (!money->has_collision(mario)) {
+			continue;
+		}
+
+		money->process_collision(mario);
+
+		if (!money->is_active()) {
+			money_objs.erase(money_objs.begin() + i);
+			i--;
+			remove_collisionable(money);
+		}
+	}
+}
+
+
 // check_mario_shield_collision(), check_mario_water_shield_collision().
 void Game::check_mario_collision() {
 	for (int i = 0; i < static_cast<int>(collisionable_objs.size()); i++) {
@@ -87,7 +109,10 @@ void Game::check_mario_collision() {
 		bool is_enemy = std::find(
 			enemy_objs.begin(), enemy_objs.end(), obj
 		) != enemy_objs.end();
-		if (obj == mario || is_enemy || !obj->has_collision(mario)) {
+		bool is_money = std::find(
+			money_objs.begin(), money_objs.end(), obj
+		) != money_objs.end();
+		if (obj == mario || is_enemy || is_money ||!obj->has_collision(mario)) {
 			continue;
 		}
 
@@ -212,6 +237,7 @@ void Game::remove_moving_collisionable(MovingCollisionable* obj) {
 void Game::remove_objs() {
 	collisionable_objs.clear();
 	enemy_objs.clear();
+	money_objs.clear();
 	map_movable_objs.clear();
 	movable_objs.clear();
 	moving_collisionable_objs.clear();

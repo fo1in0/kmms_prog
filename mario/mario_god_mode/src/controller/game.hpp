@@ -20,6 +20,7 @@ namespace reo {
 			std::vector<Rect*> static_objs;
 			std::vector<Collisionable*> collisionable_objs;
 			std::vector<Collisionable*> enemy_objs;
+			std::vector<Collisionable*> money_objs;
 			std::vector<Movable*> movable_objs;
 			std::vector<MovingCollisionable*> moving_collisionable_objs;
 			
@@ -48,6 +49,8 @@ namespace reo {
 			// Столкновения Марио: отдельная функция на каждый вид объектов.
 			// Game работает только с абстракцией Collisionable.
 			void check_mario_enemy_collision();
+			
+			void check_mario_money_collision();
 
 			void check_mario_collision();
 

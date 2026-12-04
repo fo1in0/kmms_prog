@@ -142,6 +142,7 @@ void ConsoleUIFactory::create_money(
 	game->add_map_movable(money);
 	game->add_movable(money);
 	game->add_collisionable(money);
+	game->add_money(money);
 	game_map->add_obj(money);
 }
 

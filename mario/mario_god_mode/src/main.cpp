@@ -113,6 +113,9 @@ int main(int argc, char* argv[]) {
 		game.move_objs_vertically();
 
 		game.check_mario_enemy_collision();
+		
+		game.check_mario_money_collision();
+		
 		game.check_mario_collision();
 		game.check_vertically_static_collisions();
 
