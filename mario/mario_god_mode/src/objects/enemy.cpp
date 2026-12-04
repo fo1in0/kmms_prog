@@ -1,7 +1,6 @@
 #include "enemy.hpp"
 
 #include "map_movable.hpp"
-#include "mario.hpp"
 
 using reo::Enemy;
 
@@ -42,8 +41,12 @@ void Enemy::process_vertical_static_collision(Rect* obj) noexcept {
 	}
 }
 
-void Enemy::process_mario_collision(Collisionable* obj) noexcept {
-	if (!(obj->get_speed().v > 0 && obj->get_speed().v != V_ACCELERATION)) {
+void Enemy::process_collision(Collisionable* other) noexcept {
+	if (other->is_falling_onto(this)) {
 		kill();
 	}
+}
+
+bool Enemy::is_dangerous() const noexcept {
+	return true;
 }

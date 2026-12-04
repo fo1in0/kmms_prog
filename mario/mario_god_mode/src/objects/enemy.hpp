@@ -21,6 +21,7 @@ namespace reo {
 
 			void process_horizontal_static_collision(Rect*) noexcept override;
 			void process_vertical_static_collision(Rect*) noexcept override;
-			void process_mario_collision(Collisionable*) noexcept override;
+			void process_collision(Collisionable*) noexcept override;
+			bool is_dangerous() const noexcept override;
 	};
 }

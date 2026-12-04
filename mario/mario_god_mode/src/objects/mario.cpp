@@ -2,15 +2,6 @@
 
 #include "map_movable.hpp"
 
-#include "enemy.hpp"
-#include "floating_platform.hpp"
-#include "flying_enemy.hpp"
-#include "full_box.hpp"
-#include "god_mode_power_up.hpp"
-#include "jumping_enemy.hpp"
-#include "money.hpp"
-#include "water_walking_power_up.hpp"
-
 #include <utility>
 
 using reo::Mario;
@@ -88,7 +79,7 @@ void Mario::return_to_top() noexcept {
 	vspeed = 0;
 }
 
-bool Mario::is_stomping_enemy() const noexcept {
+bool Mario::is_falling() const noexcept {
 	return vspeed > 0 && vspeed != V_ACCELERATION;
 }
 
@@ -138,54 +129,15 @@ void Mario::process_vertical_static_collision(Rect* obj) noexcept {
 	}
 }
 
-void Mario::fight_enemy(Collisionable& enemy) noexcept {
-	if (is_stomping_enemy()) {
-		enemy.kill();
-	} else {
-		kill();
-	}
-}
-
-void Mario::process_enemy_collision(Collisionable*) noexcept {
-	if (!is_stomping_enemy()) {
-		kill();
-	}
-}
-
-void Mario::process_collision(JumpingEnemy& enemy) noexcept {
-	fight_enemy(enemy);
-}
-
-void Mario::process_collision(FlyingEnemy& enemy) noexcept {
-	fight_enemy(enemy);
-}
-
-void Mario::process_collision(Money& money) noexcept {
-	money.kill();
-}
-
-void Mario::process_collision(FullBox& box) noexcept {
-	if (get_vspeed() < 0) {
-		box.hit_from_below();
-	}
-}
-
-void Mario::process_collision(FloatingPlatform&) noexcept {
-	// Контакт с платформой обрабатывается в process_vertical_static_collision().
-}
-
-void Mario::process_collision(GodModePowerUp& power_up) noexcept {
-	if (!power_up.is_active()) {
+void Mario::process_collision(Collisionable* other) noexcept {
+	if (other == nullptr || !other->is_active()) {
 		return;
 	}
-	add_perk(power_up.create_perk());
-	power_up.kill();
-}
 
-void Mario::process_collision(WaterWalkingPowerUp& power_up) noexcept {
-	if (!power_up.is_active()) {
-		return;
+	if (other->is_dangerous() && !is_falling_onto(other)) {
+		kill();
 	}
-	add_perk(power_up.create_perk());
-	power_up.kill();
+
+	// Нейтральные объекты возвращают nullptr, add_perk() его игнорирует.
+	add_perk(other->create_perk());
 }

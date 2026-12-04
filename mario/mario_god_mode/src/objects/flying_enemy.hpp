@@ -2,16 +2,11 @@
 
 #include <cmath>
 
-#include "collisionable.hpp"
-#include "movable.hpp"
-#include "rect_map_movable_adapter.hpp"
+#include "enemy.hpp"
 
 namespace reo {
 
-class FlyingEnemy :
-    public RectMapMovableAdapter,
-    public Movable,
-    public Collisionable {
+class FlyingEnemy : public Enemy {
 
 private:
     float start_x;
@@ -22,9 +17,6 @@ public:
         const int width,
         const int height
     );
-
-    Rect get_rect() const noexcept override;
-    Speed get_speed() const noexcept override;
 
     void move_horizontally() noexcept override;
     void move_vertically() noexcept override;

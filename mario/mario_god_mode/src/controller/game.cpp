@@ -2,14 +2,6 @@
 
 #include <algorithm>
 
-#include "enemy.hpp"
-#include "floating_platform.hpp"
-#include "flying_enemy.hpp"
-#include "full_box.hpp"
-#include "god_mode_power_up.hpp"
-#include "jumping_enemy.hpp"
-#include "money.hpp"
-#include "water_walking_power_up.hpp"
 
 using reo::Game;
 
@@ -20,6 +12,12 @@ void Game::add_collisionable(Collisionable* obj) {
 	collisionable_objs.push_back(obj);
 }
 
+void Game::add_enemy(Collisionable* obj) {
+	enemy_objs.push_back(obj);
+}
+
+
+
 void Game::add_map_movable(MapMovable* obj) {
 	map_movable_objs.push_back(obj);
 }
@@ -29,38 +27,6 @@ void Game::add_mario(Mario* obj) {
 	if (mario != nullptr) {
 		mario->set_water_top(water_top_);
 	}
-}
-
-void Game::add_enemy(Enemy* obj) {
-	enemies_.push_back(obj);
-}
-
-void Game::add_flying_enemy(FlyingEnemy* obj) {
-	flying_enemies_.push_back(obj);
-}
-
-void Game::add_floating_platform(FloatingPlatform* obj) {
-	floating_platforms_.push_back(obj);
-}
-
-void Game::add_full_box(FullBox* obj) {
-	full_boxes_.push_back(obj);
-}
-
-void Game::add_god_mode_power_up(GodModePowerUp* obj) {
-	god_mode_power_ups_.push_back(obj);
-}
-
-void Game::add_jumping_enemy(JumpingEnemy* obj) {
-	jumping_enemies_.push_back(obj);
-}
-
-void Game::add_money(Money* obj) {
-	moneys_.push_back(obj);
-}
-
-void Game::add_water_walking_power_up(WaterWalkingPowerUp* obj) {
-	water_walking_power_ups_.push_back(obj);
 }
 
 void Game::add_movable(Movable* obj) {
@@ -86,183 +52,55 @@ void Game::check_horizontally_static_collisions() noexcept {
 	}
 }
 
+void Game::check_mario_enemy_collision() {
+	for (int i = 0; i < static_cast<int>(enemy_objs.size()); i++) {
+		if (mario == nullptr || !mario->is_active()) {
+			return;
+		}
+
+		Collisionable* enemy = enemy_objs[i];
+		if (!enemy->has_collision(mario)) {
+			continue;
+		}
+
+		// Каждый участник меняет только своё состояние.
+		mario->process_collision(enemy);
+		enemy->process_collision(mario);
+
+		if (!enemy->is_active()) {
+			enemy_objs.erase(enemy_objs.begin() + i);
+			i--;
+			remove_collisionable(enemy);
+		}
+	}
+}
+
+// TODO: разбить на check_mario_money_collision(),
+// check_mario_shield_collision(), check_mario_water_shield_collision().
 void Game::check_mario_collision() {
-	check_mario_full_box_collision();
-	check_mario_floating_platform_collision();
-	check_mario_enemy_collision();
-	check_mario_jumping_enemy_collision();
-	check_mario_flying_enemy_collision();
-	check_mario_money_collision();
-	check_mario_god_mode_power_up_collision();
-	check_mario_water_walking_power_up_collision();
+	for (int i = 0; i < static_cast<int>(collisionable_objs.size()); i++) {
+		if (mario == nullptr || !mario->is_active()) {
+			break;
+		}
+
+		Collisionable* obj = collisionable_objs[i];
+		bool is_enemy = std::find(
+			enemy_objs.begin(), enemy_objs.end(), obj
+		) != enemy_objs.end();
+		if (obj == mario || is_enemy || !obj->has_collision(mario)) {
+			continue;
+		}
+
+		mario->process_collision(obj);
+		obj->process_collision(mario);
+
+		if (!obj->is_active()) {
+			collisionable_objs.erase(collisionable_objs.begin() + i);
+			i--;
+		}
+	}
 
 	return_immortal_mario_to_top();
-}
-
-void Game::check_mario_enemy_collision() {
-	for (int i = 0; i < enemies_.size(); i++) {
-		Collisionable* obj = enemies_[i];
-		if (obj->has_collision(mario)) {
-			mario->process_enemy_collision(obj);
-			obj->process_mario_collision(mario);
-			if (!mario->is_active()) {
-				break;
-			} else if (!obj->is_active()) {
-				remove_obj<Collisionable>(collisionable_objs, obj);
-				enemies_[i] = enemies_.back();
-				enemies_.pop_back();
-				i--;
-			}
-		}
-	}
-}
-
-// Не надо
-void Game::check_mario_flying_enemy_collision() {
-	if (mario == nullptr) {
-		return;
-	}
-
-	for (int i = 0; i < static_cast<int>(flying_enemies_.size()); i++) {
-		FlyingEnemy* obj = flying_enemies_[i];
-		if (obj->has_collision(mario)) {
-			mario->process_collision(*obj);
-			if (!mario->is_active()) {
-				break;
-			} else if (!obj->is_active()) {
-				remove_obj<Collisionable>(collisionable_objs, obj);
-				flying_enemies_[i] = flying_enemies_.back();
-				flying_enemies_.pop_back();
-				i--;
-			}
-		}
-	}
-}
-
-void Game::check_mario_floating_platform_collision() {
-	if (mario == nullptr) {
-		return;
-	}
-
-	for (int i = 0; i < static_cast<int>(floating_platforms_.size()); i++) {
-		FloatingPlatform* obj = floating_platforms_[i];
-		if (obj->has_collision(mario)) {
-			mario->process_collision(*obj);
-			if (!mario->is_active()) {
-				break;
-			} else if (!obj->is_active()) {
-				remove_obj<Collisionable>(collisionable_objs, obj);
-				floating_platforms_[i] = floating_platforms_.back();
-				floating_platforms_.pop_back();
-				i--;
-			}
-		}
-	}
-}
-
-void Game::check_mario_full_box_collision() {
-	if (mario == nullptr) {
-		return;
-	}
-
-	for (int i = 0; i < static_cast<int>(full_boxes_.size()); i++) {
-		FullBox* obj = full_boxes_[i];
-		if (obj->has_collision(mario)) {
-			mario->process_collision(*obj);
-			if (!mario->is_active()) {
-				break;
-			} else if (!obj->is_active()) {
-				remove_obj<Collisionable>(collisionable_objs, obj);
-				full_boxes_[i] = full_boxes_.back();
-				full_boxes_.pop_back();
-				i--;
-			}
-		}
-	}
-}
-
-void Game::check_mario_god_mode_power_up_collision() {
-	if (mario == nullptr) {
-		return;
-	}
-
-	for (int i = 0; i < static_cast<int>(god_mode_power_ups_.size()); i++) {
-		GodModePowerUp* obj = god_mode_power_ups_[i];
-		if (obj->has_collision(mario)) {
-			mario->process_collision(*obj);
-			if (!mario->is_active()) {
-				break;
-			} else if (!obj->is_active()) {
-				remove_obj<Collisionable>(collisionable_objs, obj);
-				god_mode_power_ups_[i] = god_mode_power_ups_.back();
-				god_mode_power_ups_.pop_back();
-				i--;
-			}
-		}
-	}
-}
-
-void Game::check_mario_jumping_enemy_collision() {
-	if (mario == nullptr) {
-		return;
-	}
-
-	for (int i = 0; i < static_cast<int>(jumping_enemies_.size()); i++) {
-		JumpingEnemy* obj = jumping_enemies_[i];
-		if (obj->has_collision(mario)) {
-			mario->process_collision(*obj);
-			if (!mario->is_active()) {
-				break;
-			} else if (!obj->is_active()) {
-				remove_obj<Collisionable>(collisionable_objs, obj);
-				jumping_enemies_[i] = jumping_enemies_.back();
-				jumping_enemies_.pop_back();
-				i--;
-			}
-		}
-	}
-}
-
-void Game::check_mario_money_collision() {
-	if (mario == nullptr) {
-		return;
-	}
-
-	for (int i = 0; i < static_cast<int>(moneys_.size()); i++) {
-		Money* obj = moneys_[i];
-		if (obj->has_collision(mario)) {
-			mario->process_collision(*obj);
-			if (!mario->is_active()) {
-				break;
-			} else if (!obj->is_active()) {
-				remove_obj<Collisionable>(collisionable_objs, obj);
-				moneys_[i] = moneys_.back();
-				moneys_.pop_back();
-				i--;
-			}
-		}
-	}
-}
-
-void Game::check_mario_water_walking_power_up_collision() {
-	if (mario == nullptr) {
-		return;
-	}
-
-	for (int i = 0; i < static_cast<int>(water_walking_power_ups_.size()); i++) {
-		WaterWalkingPowerUp* obj = water_walking_power_ups_[i];
-		if (obj->has_collision(mario)) {
-			mario->process_collision(*obj);
-			if (!mario->is_active()) {
-				break;
-			} else if (!obj->is_active()) {
-				remove_obj<Collisionable>(collisionable_objs, obj);
-				water_walking_power_ups_[i] = water_walking_power_ups_.back();
-				water_walking_power_ups_.pop_back();
-				i--;
-			}
-		}
-	}
 }
 
 void Game::return_immortal_mario_to_top() noexcept {
@@ -373,14 +211,7 @@ void Game::remove_moving_collisionable(MovingCollisionable* obj) {
 
 void Game::remove_objs() {
 	collisionable_objs.clear();
-	enemies_.clear();
-	jumping_enemies_.clear();
-	flying_enemies_.clear();
-	moneys_.clear();
-	full_boxes_.clear();
-	floating_platforms_.clear();
-	god_mode_power_ups_.clear();
-	water_walking_power_ups_.clear();
+	enemy_objs.clear();
 	map_movable_objs.clear();
 	movable_objs.clear();
 	moving_collisionable_objs.clear();

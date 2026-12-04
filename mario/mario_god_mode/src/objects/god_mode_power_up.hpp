@@ -4,7 +4,7 @@
 
 namespace reo {
 	// Бонус, активирующий GodMode на заданное время.
-	// Подбор Марио обрабатывает Mario::process_collision(...).
+	// Подбор бонуса Марио обрабатывается через абстракцию Collisionable.
 	class GodModePowerUp : public PowerUp {
 		public:
 			static constexpr int DEFAULT_DURATION_MS = 15000;

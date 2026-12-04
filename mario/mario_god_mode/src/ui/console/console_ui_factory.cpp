@@ -56,7 +56,7 @@ void ConsoleUIFactory::create_flying_enemy(
 	game->add_map_movable(enemy);
 	game->add_movable(enemy);
 	game->add_collisionable(enemy);
-	game->add_flying_enemy(enemy);
+	game->add_enemy(enemy);
 
 	game_map->add_obj(enemy);
 }
@@ -74,7 +74,7 @@ void ConsoleUIFactory::create_jumping_enemy(
     game->add_map_movable(enemy);
     game->add_movable(enemy);
     game->add_collisionable(enemy);
-    game->add_jumping_enemy(enemy);
+    game->add_enemy(enemy);
     game_map->add_obj(enemy);
 }
 
@@ -92,7 +92,6 @@ void ConsoleUIFactory::create_floating_platform(
 	game->add_movable(platform);
 	game->add_static_obj(platform);
 	game->add_collisionable(platform);
-	game->add_floating_platform(platform);
 	game->add_moving_collisionable(platform);
 
 	game_map->add_obj(platform);
@@ -108,7 +107,6 @@ void ConsoleUIFactory::create_full_box(
 
 	full_boxes.push_back(full_box);
 	game->add_collisionable(full_box);
-	game->add_full_box(full_box);
 	game->add_map_movable(full_box);
 	game->add_static_obj(full_box);
 	game_map->add_obj(full_box);
@@ -144,7 +142,6 @@ void ConsoleUIFactory::create_money(
 	game->add_map_movable(money);
 	game->add_movable(money);
 	game->add_collisionable(money);
-	game->add_money(money);
 	game_map->add_obj(money);
 }
 
@@ -159,7 +156,6 @@ void ConsoleUIFactory::create_god_mode_power_up(
 	game->add_map_movable(power_up);
 	game->add_movable(power_up);
 	game->add_collisionable(power_up);
-	game->add_god_mode_power_up(power_up);
 	game_map->add_obj(power_up);
 }
 
@@ -174,7 +170,6 @@ void ConsoleUIFactory::create_water_walking_power_up(
 	game->add_map_movable(power_up);
 	game->add_movable(power_up);
 	game->add_collisionable(power_up);
-	game->add_water_walking_power_up(power_up);
 	game_map->add_obj(power_up);
 }
 

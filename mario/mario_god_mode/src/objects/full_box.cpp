@@ -1,5 +1,4 @@
 #include "full_box.hpp"
-#include "mario.hpp"
 
 #include <utility>
 
@@ -35,3 +34,10 @@ void FullBox::hit_from_below() noexcept {
 }
 
 void FullBox::process_vertical_static_collision(Rect*) noexcept {}
+
+void FullBox::process_collision(Collisionable* other) noexcept {
+	// Ящик открывается, только если его ударили снизу (другой объект движется вверх).
+	if (other->get_speed().v < 0) {
+		hit_from_below();
+	}
+}

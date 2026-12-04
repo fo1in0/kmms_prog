@@ -30,3 +30,8 @@ void PowerUp::process_vertical_static_collision(Rect*) noexcept {
 		vspeed = 0;
 	}
 }
+
+void PowerUp::process_collision(Collisionable*) noexcept {
+	// Бонус подобран: объект сам выходит из игры.
+	kill();
+}

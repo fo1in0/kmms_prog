@@ -4,7 +4,7 @@
 
 namespace reo {
 	// Бонус, активирующий хождение по воде на заданное время.
-	// Подбор Марио обрабатывает Mario::process_collision(...).
+	// Подбор бонуса Марио обрабатывается через абстракцию Collisionable.
 	class WaterWalkingPowerUp : public PowerUp {
 		public:
 			static constexpr int DEFAULT_DURATION_MS = 20000;

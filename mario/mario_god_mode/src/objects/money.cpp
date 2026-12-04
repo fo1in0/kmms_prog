@@ -1,5 +1,4 @@
 #include "money.hpp"
-#include "mario.hpp"
 
 #include "map_movable.hpp"
 
@@ -32,4 +31,9 @@ void Money::process_vertical_static_collision(Rect* obj) noexcept {
 		top_left.y -= vspeed;
 		vspeed = 0;
 	}
+}
+
+void Money::process_collision(Collisionable*) noexcept {
+	// Деньги подобраны: объект сам выходит из игры.
+	kill();
 }

@@ -11,7 +11,7 @@
 
 namespace reo {
 	// Общая механика подбираемого бонуса. create_perk() создаёт его эффект,
-	// а подбор бонуса обрабатывает Mario::process_collision() для конкретного бонуса.
+	// Марио получает перк через абстракцию Collisionable, не зная вида бонуса.
 	class PowerUp : public RectMapMovableAdapter, public Movable, public Collisionable {
 		public:
 			PowerUp(const Coord& top_left, const int width, const int height);
@@ -23,6 +23,8 @@ namespace reo {
 			void process_vertical_static_collision(Rect*) noexcept override;
 
 			// Создаёт перк, который Марио получает при подборе бонуса.
-			virtual std::unique_ptr<Perk> create_perk() const = 0;
+			void process_collision(Collisionable*) noexcept override;
+
+			std::unique_ptr<Perk> create_perk() const override = 0;
 	};
 }
