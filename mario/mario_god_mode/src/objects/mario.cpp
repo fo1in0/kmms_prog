@@ -129,15 +129,25 @@ void Mario::process_vertical_static_collision(Rect* obj) noexcept {
 	}
 }
 
-void Mario::process_collision(Collisionable* other) noexcept {
-	if (other == nullptr || !other->is_active()) {
-		return;
-	}
-
-	if (other->is_dangerous() && !is_falling_onto(other)) {
+void Mario::process_enemy_collision(Collisionable* enemy) noexcept {
+	// Если Марио не упал на врага сверху, он погибает.
+	if (!is_falling_onto(enemy)) {
 		kill();
 	}
+}
 
-	// Нейтральные объекты возвращают nullptr, add_perk() его игнорирует.
-	add_perk(other->create_perk());
+void Mario::process_money_collision(Collisionable*) noexcept {
+	// Деньги пока не меняют состояние Марио.
+}
+
+void Mario::process_shield_collision(Collisionable* shield) noexcept {
+	add_perk(shield->create_perk());
+}
+
+void Mario::process_water_shield_collision(Collisionable* water_shield) noexcept {
+	add_perk(water_shield->create_perk());
+}
+
+void Mario::process_full_box_collision(Collisionable*) noexcept {
+	// Ящик открывается сам, состояние Марио не меняется.
 }

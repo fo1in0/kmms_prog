@@ -20,11 +20,7 @@ void Collisionable::kill() noexcept {
 	is_active_ = false;
 }
 
-void Collisionable::process_collision(Collisionable*) noexcept {}
-
-bool Collisionable::is_dangerous() const noexcept {
-	return false;
-}
+void Collisionable::process_mario_collision(Collisionable*) noexcept {}
 
 bool Collisionable::is_falling() const noexcept {
 	return false;

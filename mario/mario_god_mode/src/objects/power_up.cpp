@@ -31,7 +31,7 @@ void PowerUp::process_vertical_static_collision(Rect*) noexcept {
 	}
 }
 
-void PowerUp::process_collision(Collisionable*) noexcept {
+void PowerUp::process_mario_collision(Collisionable*) noexcept {
 	// Бонус подобран: объект сам выходит из игры.
 	kill();
 }

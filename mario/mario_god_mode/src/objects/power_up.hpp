@@ -23,7 +23,7 @@ namespace reo {
 			void process_vertical_static_collision(Rect*) noexcept override;
 
 			// Создаёт перк, который Марио получает при подборе бонуса.
-			void process_collision(Collisionable*) noexcept override;
+			void process_mario_collision(Collisionable*) noexcept override;
 
 			std::unique_ptr<Perk> create_perk() const override = 0;
 	};

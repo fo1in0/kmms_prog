@@ -33,7 +33,7 @@ void Money::process_vertical_static_collision(Rect* obj) noexcept {
 	}
 }
 
-void Money::process_collision(Collisionable*) noexcept {
+void Money::process_mario_collision(Collisionable*) noexcept {
 	// Деньги подобраны: объект сам выходит из игры.
 	kill();
 }

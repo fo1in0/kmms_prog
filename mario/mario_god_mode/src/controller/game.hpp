@@ -21,6 +21,9 @@ namespace reo {
 			std::vector<Collisionable*> collisionable_objs;
 			std::vector<Collisionable*> enemy_objs;
 			std::vector<Collisionable*> money_objs;
+			std::vector<Collisionable*> shield_objs;
+			std::vector<Collisionable*> water_shield_objs;
+			std::vector<Collisionable*> full_box_objs;
 			std::vector<Movable*> movable_objs;
 			std::vector<MovingCollisionable*> moving_collisionable_objs;
 			
@@ -37,6 +40,9 @@ namespace reo {
 			void add_collisionable(Collisionable*);
 			void add_enemy(Collisionable*);
 			void add_money(Collisionable*);
+			void add_shield(Collisionable*);
+			void add_water_shield(Collisionable*);
+			void add_full_box(Collisionable*);
 			void add_map_movable(MapMovable*);
 			void add_mario(Mario*);
 
@@ -49,10 +55,10 @@ namespace reo {
 			// Столкновения Марио: отдельная функция на каждый вид объектов.
 			// Game работает только с абстракцией Collisionable.
 			void check_mario_enemy_collision();
-			
 			void check_mario_money_collision();
-
-			void check_mario_collision();
+			void check_mario_shield_collision();
+			void check_mario_water_shield_collision();
+			void check_mario_full_box_collision();
 
 			// Бессмертный Марио, упавший под карту, возвращается наверх.
 			void return_immortal_mario_to_top() noexcept;

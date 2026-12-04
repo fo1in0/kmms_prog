@@ -16,8 +16,20 @@ void Game::add_enemy(Collisionable* obj) {
 	enemy_objs.push_back(obj);
 }
 
-void Game::add_money(Collisionable* obj){
+void Game::add_money(Collisionable* obj) {
 	money_objs.push_back(obj);
+}
+
+void Game::add_shield(Collisionable* obj) {
+	shield_objs.push_back(obj);
+}
+
+void Game::add_water_shield(Collisionable* obj) {
+	water_shield_objs.push_back(obj);
+}
+
+void Game::add_full_box(Collisionable* obj) {
+	full_box_objs.push_back(obj);
 }
 
 void Game::add_map_movable(MapMovable* obj) {
@@ -65,8 +77,8 @@ void Game::check_mario_enemy_collision() {
 			continue;
 		}
 
-		mario->process_collision(enemy);
-		enemy->process_collision(mario);
+		mario->process_enemy_collision(enemy);
+		enemy->process_mario_collision(mario);
 
 		if (!enemy->is_active()) {
 			enemy_objs.erase(enemy_objs.begin() + i);
@@ -87,7 +99,7 @@ void Game::check_mario_money_collision() {
 			continue;
 		}
 
-		money->process_collision(mario);
+		money->process_mario_collision(mario);
 
 		if (!money->is_active()) {
 			money_objs.erase(money_objs.begin() + i);
@@ -97,40 +109,73 @@ void Game::check_mario_money_collision() {
 	}
 }
 
-
-// check_mario_shield_collision(), check_mario_water_shield_collision().
-void Game::check_mario_collision() {
-	for (int i = 0; i < static_cast<int>(collisionable_objs.size()); i++) {
+void Game::check_mario_shield_collision() {
+	for (int i = 0; i < static_cast<int>(shield_objs.size()); i++) {
 		if (mario == nullptr || !mario->is_active()) {
-			break;
+			return;
 		}
 
-		Collisionable* obj = collisionable_objs[i];
-		bool is_enemy = std::find(
-			enemy_objs.begin(), enemy_objs.end(), obj
-		) != enemy_objs.end();
-		bool is_money = std::find(
-			money_objs.begin(), money_objs.end(), obj
-		) != money_objs.end();
-		if (obj == mario || is_enemy || is_money ||!obj->has_collision(mario)) {
+		Collisionable* shield = shield_objs[i];
+		if (!shield->has_collision(mario)) {
 			continue;
 		}
 
-		mario->process_collision(obj);
-		obj->process_collision(mario);
+		mario->process_shield_collision(shield);
+		shield->process_mario_collision(mario);
 
-		if (!obj->is_active()) {
-			collisionable_objs.erase(collisionable_objs.begin() + i);
+		if (!shield->is_active()) {
+			shield_objs.erase(shield_objs.begin() + i);
 			i--;
+			remove_collisionable(shield);
 		}
 	}
+}
 
-	return_immortal_mario_to_top();
+void Game::check_mario_water_shield_collision() {
+	for (int i = 0; i < static_cast<int>(water_shield_objs.size()); i++) {
+		if (mario == nullptr || !mario->is_active()) {
+			return;
+		}
+
+		Collisionable* water_shield = water_shield_objs[i];
+		if (!water_shield->has_collision(mario)) {
+			continue;
+		}
+
+
+		mario->process_water_shield_collision(water_shield);
+		water_shield->process_mario_collision(mario);
+
+		if (!water_shield->is_active()) {
+			water_shield_objs.erase(water_shield_objs.begin() + i);
+			i--;
+			remove_collisionable(water_shield);
+		}
+	}
+}
+
+void Game::check_mario_full_box_collision() {
+	for (int i = 0; i < static_cast<int>(full_box_objs.size()); i++) {
+		if (mario == nullptr || !mario->is_active()) {
+			return;
+		}
+
+		Collisionable* full_box = full_box_objs[i];
+		if (!full_box->has_collision(mario)) {
+			continue;
+		}
+
+		full_box->process_mario_collision(mario);
+
+		if (!full_box->is_active()) {
+			full_box_objs.erase(full_box_objs.begin() + i);
+			i--;
+			remove_collisionable(full_box);
+		}
+	}
 }
 
 void Game::return_immortal_mario_to_top() noexcept {
-	// GodMode сообщает модели о защите от смерти через Perk::prevents_death().
-	// Возврат на карту выполняет сам Mario через публичную операцию модели.
 	if (
 		mario != nullptr && mario->is_active() &&
 		mario->is_immortal() && mario->get_top() > map_height_
@@ -238,6 +283,9 @@ void Game::remove_objs() {
 	collisionable_objs.clear();
 	enemy_objs.clear();
 	money_objs.clear();
+	shield_objs.clear();
+	water_shield_objs.clear();
+	full_box_objs.clear();
 	map_movable_objs.clear();
 	movable_objs.clear();
 	moving_collisionable_objs.clear();

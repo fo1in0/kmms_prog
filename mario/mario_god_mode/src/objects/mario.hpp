@@ -49,6 +49,12 @@ namespace reo {
 			void process_horizontal_static_collision(Rect*) noexcept override;
 			void process_vertical_static_collision(Rect*) noexcept override;
 
-			void process_collision(Collisionable* other) noexcept override;
+			// Реакция Марио на столкновение с каждым видом объектов.
+			// Марио меняет только своё состояние, данные берёт через Collisionable.
+			void process_enemy_collision(Collisionable* enemy) noexcept;
+			void process_money_collision(Collisionable* money) noexcept;
+			void process_shield_collision(Collisionable* shield) noexcept;
+			void process_water_shield_collision(Collisionable* water_shield) noexcept;
+			void process_full_box_collision(Collisionable* full_box) noexcept;
 	};
 }

@@ -25,14 +25,11 @@ namespace reo {
 			virtual void process_horizontal_static_collision(Rect*) noexcept = 0;
 			virtual void process_vertical_static_collision(Rect*) noexcept = 0;
 
-			// Реакция объекта на столкновение с другим объектом. Объект меняет
-			// только своё состояние и не знает, с кем именно столкнулся:
-			// нужные данные он берёт через абстракцию Collisionable.
-			virtual void process_collision(Collisionable* other) noexcept;
+			// Реакция объекта на столкновение с Марио. Объект меняет только
+			// своё состояние, а нужные данные о Марио берёт через абстракцию.
+			virtual void process_mario_collision(Collisionable* mario) noexcept;
 
-			// Нейтральные свойства объекта, которые при контакте читает
-			// второй участник. По умолчанию объект безопасен и не падает.
-			virtual bool is_dangerous() const noexcept;
+			// Нейтральное свойство: объект падает вниз. По умолчанию нет.
 			virtual bool is_falling() const noexcept;
 
 			// Падает ли этот объект сверху на other: он движется вниз и лишь

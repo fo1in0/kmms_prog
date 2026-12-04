@@ -41,12 +41,9 @@ void Enemy::process_vertical_static_collision(Rect* obj) noexcept {
 	}
 }
 
-void Enemy::process_collision(Collisionable* other) noexcept {
-	if (other->is_falling_onto(this)) {
+void Enemy::process_mario_collision(Collisionable* mario) noexcept {
+	// Враг умирает, только если Марио упал на него сверху.
+	if (mario->is_falling_onto(this)) {
 		kill();
 	}
-}
-
-bool Enemy::is_dangerous() const noexcept {
-	return true;
 }

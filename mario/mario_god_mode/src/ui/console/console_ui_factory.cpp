@@ -107,6 +107,7 @@ void ConsoleUIFactory::create_full_box(
 
 	full_boxes.push_back(full_box);
 	game->add_collisionable(full_box);
+	game->add_full_box(full_box);
 	game->add_map_movable(full_box);
 	game->add_static_obj(full_box);
 	game_map->add_obj(full_box);
@@ -157,6 +158,7 @@ void ConsoleUIFactory::create_god_mode_power_up(
 	game->add_map_movable(power_up);
 	game->add_movable(power_up);
 	game->add_collisionable(power_up);
+	game->add_shield(power_up);
 	game_map->add_obj(power_up);
 }
 
@@ -171,6 +173,7 @@ void ConsoleUIFactory::create_water_walking_power_up(
 	game->add_map_movable(power_up);
 	game->add_movable(power_up);
 	game->add_collisionable(power_up);
+	game->add_water_shield(power_up);
 	game_map->add_obj(power_up);
 }
 
