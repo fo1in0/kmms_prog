@@ -1,5 +1,7 @@
 #include "third_level.hpp"
 
+#include "bonus_type.hpp"
+
 using biv::ThirdLevel;
 
 ThirdLevel::ThirdLevel(UIFactory* ui_factory)
@@ -23,6 +25,17 @@ biv::GameLevel* ThirdLevel::get_next() {
 // сложный, но все препятствия можно пройти прыжком.
 void ThirdLevel::init_data() {
     ui_factory->create_mario({39, 10}, 3, 3);
+
+    // Ящик со звездой в начале уровня: ударь его снизу (прыжок),
+    // подбери звезду ('*') - и до конца уровня Марио бессмертен.
+    // Ящик создаётся ДО финального корабля: финиш должен остаться
+    // последним статическим объектом.
+    ui_factory->create_full_box({30, 15}, 5, 3, BonusType::IMMORTALITY_LEVEL);
+
+    // Ящики со случайным содержимым: деньги или бонус
+    // (бессмертие на 15 с / хождение по воде на 20 с).
+    ui_factory->create_full_box({105, 15}, 5, 3, BonusType::RANDOM);
+    ui_factory->create_full_box({140, 12}, 5, 3, BonusType::RANDOM);
 
     // Основной маршрут с небольшими разрывами.
     ui_factory->create_ship({20, 25}, 35, 2);

@@ -2,6 +2,8 @@
 
 #include <windows.h>
 
+#include <cstdlib>
+
 using biv::WindowsControlSettings;
 
 void WindowsControlSettings::init() {
@@ -10,6 +12,8 @@ void WindowsControlSettings::init() {
 	GetConsoleCursorInfo(handle, &structCursorInfo);
 	structCursorInfo.bVisible = FALSE;
 	SetConsoleCursorInfo(handle, &structCursorInfo);
+
+	std::system("cls");
 }
 
 void WindowsControlSettings::set_cursor_start_position() {

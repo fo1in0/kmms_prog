@@ -9,7 +9,8 @@ namespace biv {
 			ConsoleFullBox(
 				const Coord& top_left, 
 				const int width, const int height,
-				UIFactory* ui_factory
+				UIFactory* ui_factory,
+				const BonusType content = BonusType::MONEY
 			);
 			
 			char get_brush() const noexcept override;

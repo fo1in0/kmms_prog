@@ -9,6 +9,7 @@
 #include "console_game_map.hpp"
 #include "console_mario.hpp"
 #include "console_money.hpp"
+#include "console_power_up.hpp"
 #include "console_ship.hpp"
 #include "ui_factory.hpp"
 
@@ -25,6 +26,7 @@ namespace biv {
 			std::vector<ConsoleJumpingEnemy*> jumping_enemies;
 			std::vector<ConsoleFloatingPlatform*> floating_platforms;
 			std::vector<ConsoleMoney*> moneys;
+			std::vector<ConsolePowerUp*> power_ups;
 
 		public:
 			ConsoleUIFactory(Game* game);
@@ -46,13 +48,18 @@ namespace biv {
 				const Coord& top_left, const int width, const int height
 			) override;
 			void create_full_box(
-				const Coord& top_left, const int width, const int height
+				const Coord& top_left, const int width, const int height,
+				const BonusType content
 			) override;
 			void create_mario(
 				const Coord& top_left, const int width, const int height
 			) override;
 			void create_money(
 				const Coord& top_left, const int width, const int height
+			) override;
+			void create_power_up(
+				const Coord& top_left, const int width, const int height,
+				const BonusType type
 			) override;
 			void create_ship(
 				const Coord& top_left, const int width, const int height

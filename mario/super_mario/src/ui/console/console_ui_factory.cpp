@@ -17,6 +17,7 @@ void ConsoleUIFactory::clear_data() {
 	jumping_enemies.clear();
 	floating_platforms.clear();
 	moneys.clear();
+	power_ups.clear();
 }
 
 void ConsoleUIFactory::create_box(
@@ -93,10 +94,11 @@ void ConsoleUIFactory::create_floating_platform(
 }
 
 void ConsoleUIFactory::create_full_box(
-	const Coord& top_left, const int width, const int height
+	const Coord& top_left, const int width, const int height,
+	const BonusType content
 ) {
 	ConsoleFullBox* full_box =
-		new ConsoleFullBox(top_left, width, height, this);
+		new ConsoleFullBox(top_left, width, height, this, content);
 
 	full_boxes.push_back(full_box);
 	game->add_collisionable(full_box);
@@ -136,6 +138,20 @@ void ConsoleUIFactory::create_money(
 	game->add_movable(money);
 	game->add_collisionable(money);
 	game_map->add_obj(money);
+}
+
+void ConsoleUIFactory::create_power_up(
+	const Coord& top_left, const int width, const int height,
+	const BonusType type
+) {
+	ConsolePowerUp* power_up = 
+		new ConsolePowerUp(top_left, width, height, type);
+
+	power_ups.push_back(power_up);
+	game->add_map_movable(power_up);
+	game->add_movable(power_up);
+	game->add_collisionable(power_up);
+	game_map->add_obj(power_up);
 }
 
 void ConsoleUIFactory::create_ship(

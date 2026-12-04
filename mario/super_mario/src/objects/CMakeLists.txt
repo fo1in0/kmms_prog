@@ -7,6 +7,7 @@ target_sources(${PROJECT_NAME}
 		floating_platform.cpp
 		mario.cpp
 		money.cpp
+		power_up.cpp
 )
 
 target_include_directories(${PROJECT_NAME} PRIVATE

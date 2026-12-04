@@ -8,6 +8,7 @@ target_sources(${PROJECT_NAME}
 		console_full_box.cpp
 		console_mario.cpp
 		console_money.cpp
+		console_power_up.cpp
 		console_ship.cpp
 )
 

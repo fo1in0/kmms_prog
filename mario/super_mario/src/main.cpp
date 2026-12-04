@@ -45,6 +45,8 @@ int main() {
 	
 	const int map_height = 30;
 	const int map_weight = 200;
+	// Верхняя строка воды на карте (см. ConsoleGameMap::clear).
+	const int water_top = map_height - 3;
 	auto frame_delay = std::chrono::milliseconds(0);
 	
 	biv::OSControlSettings* control_settings = nullptr;
@@ -104,6 +106,15 @@ int main() {
 
 		game.check_mario_collision();
 		game.check_vertically_static_collisions();
+		
+		// God mode: хождение по воде и возврат бессмертного Марио 
+		// на карту, если он упал вниз.
+		if (mario->can_walk_on_water()) {
+			mario->stand_on_water(water_top);
+		}
+		if (mario->is_immortal() && game_map->is_below_map(mario->get_top())) {
+			mario->return_to_top();
+		}
 		
 		if (
 			game_map->is_below_map(mario->get_top())
